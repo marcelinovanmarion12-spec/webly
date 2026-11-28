@@ -1,0 +1,70 @@
+:root{
+  --bg:#f8f3ef; --ink:#14110f; --muted:#6f6862; --line:#b9b0a8;
+  --panel:#efe9e4; --btn:#7a7673; --green:#17803d; --green-bg:#d4e8d6; --yellow:#f4e2a8;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1a1613;--ink:#f3ece6;--muted:#a69d95;--line:#4b433d;--panel:#241f1b;--btn:#8d8782;--green-bg:#1f3a28;--yellow:#4a3f1c}
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--mono);
+  background-image:radial-gradient(var(--line) .6px,transparent .6px);
+  background-size:7px 7px;
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:96px 20px 64px;overflow-x:hidden;position:relative;
+}
+.brand{position:fixed;top:28px;left:max(24px,6vw);font-weight:600;letter-spacing:.04em;font-size:15px}
+main{width:100%;max-width:760px;text-align:center;position:relative;z-index:2}
+.panel{animation:in .45s ease both}
+.panel[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.tag{display:inline-block;background:var(--panel);border:1px solid var(--line);padding:6px 12px;font-size:12px;margin:0 0 28px}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:.98;margin:0 0 24px}
+h1{font-size:clamp(52px,9vw,96px)}
+h2{font-size:clamp(34px,5vw,44px);margin:0}
+h2.big{font-size:clamp(40px,7vw,68px);margin-bottom:20px}
+.lead{max-width:520px;margin:0 auto 34px;color:var(--muted);font-size:14px;line-height:1.7}
+.lead.small{margin:14px 0 20px;max-width:none;text-align:left}
+.lead b{color:var(--ink)}
+
+.field{display:flex;max-width:420px;margin:0 auto;border:1px dashed var(--line);padding:3px;outline-offset:3px}
+.field:focus-within{border-style:solid;border-color:var(--ink)}
+.field input{flex:1;min-width:0;border:0;background:var(--panel);padding:15px 14px;font:inherit;font-size:14px;color:var(--ink);outline:0}
+.field input::placeholder{color:var(--muted)}
+.field button{border:0;background:var(--btn);color:#fff;font:inherit;font-weight:600;font-size:14px;padding:0 24px;cursor:pointer;transition:background .2s}
+.field button:hover{background:var(--ink)}
+.field button:disabled{opacity:.6;cursor:wait}
+.error{min-height:20px;margin:12px 0 0;font-size:12px;color:#b3261e}
+.row{display:flex;justify-content:space-between;align-items:baseline;max-width:420px;margin:0 auto;text-align:left}
+.row h2{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0}
+.back{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+.back:hover{color:var(--ink)}
+#step-email .field,#step-email .error{margin-left:auto;margin-right:auto}
+#step-email .lead.small{max-width:420px;margin-left:auto;margin-right:auto}
+
+.panel.wide{max-width:600px;margin:0 auto}
+.box{border:1px dashed var(--line);background:var(--panel);padding:22px;margin-top:20px;text-align:left}
+.box.light{background:transparent}
+.step{margin:0 0 10px;font-weight:600;font-size:15px}
+.chip{display:inline-block;background:var(--panel);border:1px solid var(--line);padding:2px 8px;font-size:12px;margin-right:6px}
+.chip.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.muted{color:var(--muted);font-size:13px;line-height:1.7;margin:6px 0}
+.muted b{color:var(--ink)}
+mark{padding:1px 6px;color:var(--ink)}
+mark.green{background:var(--green-bg);color:var(--green);font-weight:600}
+mark.yellow{background:var(--yellow)}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:17px;box-shadow:0 8px 20px -8px rgba(23,128,61,.6);transition:transform .15s,filter .15s}
+.wa:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+.deco{position:fixed;width:min(220px,28vw);fill:none;stroke:var(--ink);stroke-width:1.5;opacity:.5;z-index:1;pointer-events:none}
+.deco .fill{fill:var(--ink)}
+.deco circle{fill:var(--ink)}
+.deco-a{top:7vh;right:5vw;transform:rotate(8deg)}
+.deco-b{bottom:6vh;left:4vw;transform:rotate(-7deg)}
+@media (max-width:640px){.deco{opacity:.18}}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}.wa{transition:none}}
